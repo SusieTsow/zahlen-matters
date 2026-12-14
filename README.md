@@ -1,12 +1,12 @@
-# Zahlen-Matters
+# Zahlen Matters
 
 A React + Vite web app for practising German number listening comprehension.
 
-Listen to spoken German numbers, enter the corresponding digits, check your answers, and review feedback in Chinese.
+Listen to spoken German numbers, enter the corresponding digits, check your answers, and review feedback in English.
 
 ## Live Demo
 
-**[Try Zahlen-Matters](https://susietsow.github.io/zahlen-matters/)**
+**[Try Zahlen Matters](https://susietsow.github.io/zahlen-matters/)**
 
 ## Features
 
