@@ -1,40 +1,55 @@
 # Zahlen Matters
 
-A React + Vite web app for practising German number listening comprehension.
+A browser-based German number listening practice app built with React, TypeScript, and Vite.
 
-Listen to spoken German numbers, enter the corresponding digits, check your answers, and review feedback in English.
+Listen to a generated German number in a realistic sentence, type the corresponding digits, and review immediate feedback, correct answers, and reaction time.
 
 ## Live Demo
 
-**[Try Zahlen Matters](https://susietsow.github.io/zahlen-matters/)**
+🚀 [Zahlen Matters](https://susietsow.github.io/zahlen-matters/)
 
 ## Features
 
-- Seven exercise categories: 24-hour time, conversational time, dates, years, money, phone numbers, and large numbers / percentages.
-- Browser-based text-to-speech using the Web Speech API, with German voice selection and adjustable speed.
-- Optional sentence context, replay, answer checking, and reveal-answer flow.
-- Per-category accuracy and reaction-time statistics.
-- Recent mistakes list (up to eight entries).
-- Settings and learning progress persisted in `localStorage`.
-- Responsive layout with light and dark system theme support.
+- Random practice questions across seven categories:
+  - 24-hour times
+  - conversational times
+  - dates
+  - years
+  - Swiss francs or euros
+  - Swiss telephone numbers
+  - large numbers and percentages
+- Browser text-to-speech through the Web Speech API
+- Automatic German voice selection with a German voice picker
+- Adjustable speech speed and optional sentence context
+- Replay, answer checking, reveal-answer, and keyboard controls
+- Correct-answer feedback with explanations and reaction-time tracking
+- Per-category accuracy and average reaction time
+- Recent mistake review, limited to the eight most recent entries
+- Practice settings and progress saved in `localStorage`
+- Responsive interface with light and dark system-theme support
+- TypeScript types shared across components and generated questions
 
 ## Tech Stack
 
 - React 18
-- Vite
-- JavaScript (ES modules)
-- CSS
+- TypeScript 7
+- Vite 5
 - Web Speech API
 - localStorage
+- CSS
+- GitHub Pages with GitHub Actions
 
 ## Requirements
 
-- Node.js 20.19+ or 22.12+ recommended.
-- A modern browser with Web Speech API support. German voices depend on the operating system and browser.
+- Node.js 22 or newer
+- A modern browser with Web Speech API support
+- A German speech voice installed or provided by the browser and operating system
+
+Chrome, Edge, and Safari generally provide the best Web Speech support. Available voices vary by system and browser.
 
 ## Getting Started
 
-Clone the repository and install dependencies:
+Install dependencies:
 
 ```bash
 npm install
@@ -48,29 +63,64 @@ npm run dev
 
 Open the local URL printed by Vite.
 
-## Production Build
-
-Build the application:
+## Scripts
 
 ```bash
-npm run build
+npm run dev       # Start the Vite development server
+npm run typecheck # Run the strict TypeScript checker
+npm run build     # Create a production build in dist/
+npm run preview   # Preview the production build locally
 ```
 
-Preview the production build locally:
+## Project Structure
 
-```bash
-npm run preview
+```text
+src/
+  App.tsx                 # Application state and practice flow
+  main.tsx                # React entry point
+  types.ts                # Shared TypeScript types
+  index.css               # Global styles and font configuration
+  components/             # Practice UI components
+  hooks/useVoices.ts      # German speech voice discovery
+  utils/generators.ts     # Random question generation
+  utils/germanNumbers.ts  # German number and ordinal conversion
+  utils/helpers.ts        # Parsing and formatting helpers
 ```
 
-The production files are generated in `dist/`.
+## Practice and Persistence
+
+The app records:
+
+- Selected practice categories
+- Speech voice and speech speed
+- Sentence-context preference
+- Per-category questions, correct answers, and reaction counts
+- Up to eight recent mistakes
+
+Progress and settings are stored in the browser under `zahlen-hoeren-v1`. They are not synchronized across devices.
+
+Use **Clear** in the Progress panel to remove saved statistics and mistakes.
+
+## Fonts
+
+The interface loads the following Google Fonts:
+
+- Nunito
+- Saira
+- Chakra Petch
+- Playfair Display
 
 ## Deployment
 
-The application is deployed to GitHub Pages using GitHub Actions.
+Pushes to `main` trigger the GitHub Actions deployment workflow. The workflow installs dependencies, builds the app, and publishes `dist/` to GitHub Pages.
 
-Every push to the `main` branch triggers the deployment workflow automatically.
+## Contributing
 
-## Notes
+Contributions are welcome, whether it is a bug report, a new question category, or a better German number rule.
 
-- Speech synthesis voices are provided by the user's browser and operating system. The app does not download or bundle audio files.
-- Learning progress and settings are stored locally in the current browser using `localStorage` and are not synced between devices.
+1. Open an issue first if the change is large, so we can discuss it.
+2. Fork the repository and create a branch for your change.
+3. Run `npm run typecheck` and `npm run build` before committing.
+4. Open a pull request with a short description of what changed and why.
+
+Commit messages follow the conventional style, for example `fix: correct year reading for 1100` or `refactor: simplify time parsing`.
