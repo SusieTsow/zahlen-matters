@@ -12,6 +12,7 @@ import {
   parseTime,
   parseDecimal,
 } from "./helpers";
+import type { Category, GeneratedQuestion, Question } from "../types";
 
 const MONTHS = [
   "Januar",
@@ -27,9 +28,9 @@ const MONTHS = [
   "November",
   "Dezember",
 ];
-const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
-function genTime24() {
+function genTime24(): GeneratedQuestion {
   const h = rnd(0, 23),
     m = Math.random() < 0.2 ? 0 : rnd(0, 59);
   const words = `${h === 1 ? "ein" : num(h)} Uhr${m ? " " + num(m) : ""}`;
@@ -55,11 +56,11 @@ function genTime24() {
     tip,
   };
 }
-function genTimeCasual() {
+function genTimeCasual(): GeneratedQuestion {
   const h = rnd(1, 12),
     m = pick([0, 15, 30, 45, 5, 10, 20, 25, 35, 40, 50, 55, 30, 15, 45, 30]);
   const next = (h % 12) + 1;
-  const spokenHour = (n) => (n === 1 ? "eins" : num(n));
+  const spokenHour = (n: number) => (n === 1 ? "eins" : num(n));
   let words, tip;
   if (m === 0) {
     words = `${h === 1 ? "ein" : num(h)} Uhr`;
@@ -102,7 +103,7 @@ function genTimeCasual() {
     tip,
   };
 }
-function genDate() {
+function genDate(): GeneratedQuestion {
   const month = rnd(1, 12),
     days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
     day = rnd(1, days[month - 1]);
@@ -154,7 +155,9 @@ function genDate() {
     tip,
   };
 }
-function genYear() {
+
+// TODO: add BC/AD support (negative years = "vor Christus", optional "nach Christus" for AD)
+function genYear(): GeneratedQuestion {
   const r = Math.random(),
     year =
       r < 0.5 ? rnd(1900, 1999) : r < 0.8 ? rnd(2000, 2035) : rnd(1100, 1899);
@@ -174,7 +177,7 @@ function genYear() {
         : "From 2000 onward, read the number normally, for example “zweitausend…”. Do not add “in” before the year.",
   };
 }
-function genMoney() {
+function genMoney(): GeneratedQuestion {
   const tier = pick(["small", "mid", "mid", "large", "huge"]),
     euro = Math.random() < 0.2,
     currency = euro ? ["Euro", "Cent"] : ["Franken", "Rappen"];
@@ -231,7 +234,7 @@ function genMoney() {
     tip,
   };
 }
-function genPhone() {
+function genPhone(): GeneratedQuestion {
   const prefix = pick([
     "076",
     "077",
@@ -247,9 +250,9 @@ function genPhone() {
   const groups = [prefix, rest.slice(0, 3), rest.slice(3, 5), rest.slice(5)];
   const sayTwo = Math.random() < 0.35 && rest.includes("2"),
     grouped = Math.random() < 0.5;
-  const digits = (s) =>
+  const digits = (s: string) =>
     [...s].map((d) => (d === "2" && sayTwo ? "zwo" : num(Number(d)))).join(" ");
-  const group = (s) => (s[0] === "0" ? digits(s) : num(Number(s)));
+  const group = (s: string) => (s[0] === "0" ? digits(s) : num(Number(s)));
   const words = grouped
     ? [digits(groups[0]), ...groups.slice(1).map(group)].join(", ")
     : groups.map(digits).join(", ");
@@ -274,7 +277,7 @@ function genPhone() {
       : "Swiss number format: 0XX XXX XX XX. Remember the area code, then group the remaining digits as 3-2-2.",
   };
 }
-function genBig() {
+function genBig(): GeneratedQuestion {
   if (Math.random() < 0.65) {
     const length = rnd(4, 9);
     let value = rnd(10 ** (length - 1), 10 ** length - 1);
@@ -317,7 +320,7 @@ function genBig() {
   };
 }
 
-export const CATEGORIES = [
+export const CATEGORIES: Category[] = [
   {
     id: "time24",
     en: "Formal time",
@@ -369,7 +372,7 @@ export const CATEGORIES = [
   },
 ];
 
-export function createQuestion(categoryId) {
+export function createQuestion(categoryId: string): Question {
   const category =
     CATEGORIES.find((item) => item.id === categoryId) || CATEGORIES[0];
   const question = category.generate();

@@ -1,3 +1,16 @@
+import type { KeyboardEvent } from "react";
+import type { Category, Result } from "../types";
+
+interface AnswerInputProps {
+  value: string;
+  onChange: (value: string) => void;
+  onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => void;
+  category: Category | null;
+  result: Result | null;
+  onSubmit: () => void;
+  onNext: () => void;
+}
+
 export default function AnswerInput({
   value,
   onChange,
@@ -6,7 +19,7 @@ export default function AnswerInput({
   result,
   onSubmit,
   onNext,
-}) {
+}: AnswerInputProps) {
   return (
     <>
       <div className="answer">

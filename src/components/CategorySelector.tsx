@@ -1,6 +1,14 @@
 import { CATEGORIES } from "../utils/generators";
 
-export default function CategorySelector({ selected, onToggle }) {
+interface CategorySelectorProps {
+  selected: string[];
+  onToggle: (id: string) => void;
+}
+
+export default function CategorySelector({
+  selected,
+  onToggle,
+}: CategorySelectorProps) {
   return (
     <section className="section-block">
       <h2>Practice types · Kategorien</h2>

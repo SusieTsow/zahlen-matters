@@ -1,4 +1,10 @@
-export default function MistakesPanel({ mistakes }) {
+import type { Mistake } from "../types";
+
+interface MistakesPanelProps {
+  mistakes: Mistake[];
+}
+
+export default function MistakesPanel({ mistakes }: MistakesPanelProps) {
   return (
     <section className="panel">
       <h2>Recent mistakes · Fehler</h2>

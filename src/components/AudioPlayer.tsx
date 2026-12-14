@@ -1,3 +1,12 @@
+interface AudioPlayerProps {
+  title: string;
+  subtitle: string;
+  speaking: boolean;
+  onPlay: () => void;
+  disabled: boolean;
+  replaying: boolean;
+}
+
 export default function AudioPlayer({
   title,
   subtitle,
@@ -5,7 +14,7 @@ export default function AudioPlayer({
   onPlay,
   disabled,
   replaying,
-}) {
+}: AudioPlayerProps) {
   return (
     <div className="stage">
       <button

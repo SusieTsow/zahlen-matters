@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Saira:ital,wght@0,100..900;1,100..900&display=swap");
 :root {
   color-scheme: light;
   --bg: #edf0f4;
@@ -16,11 +16,10 @@
   --bad-soft: #fbe6e4;
   --mid: #8a5a00;
   --mid-soft: #fbf0d9;
-  --display:
-    "Space Grotesk", "Inter", "PingFang SC", "Noto Sans SC", system-ui,
-    sans-serif;
-  --body: "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --display: "Chakra Petch", "Nunito", system-ui, sans-serif;
+  --body: "Nunito", system-ui, sans-serif;
+  --mono: "Chakra Petch", "Nunito", ui-monospace, monospace;
+  --serif: "Chakra Petch", "Playfair Display", Georgia, serif;
   font-family: var(--body);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -82,7 +81,7 @@ header {
 h1 {
   font-family: var(--display);
   font-weight: 700;
-  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+  font-size: clamp(3.4rem, 7.2vw, 4.6rem);
   letter-spacing: -0.01em;
   margin: 0;
 }

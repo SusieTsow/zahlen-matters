@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 export function useVoices() {
-  const [voices, setVoices] = useState([]);
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     if (!("speechSynthesis" in window)) return undefined;
