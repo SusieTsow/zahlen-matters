@@ -1,9 +1,22 @@
-const reactionClass = (time) =>
-  time == null ? "" : time < 2 ? "good" : time < 4 ? "mid" : "slow";
-const formatTime = (time) => (time == null ? "–" : `${time.toFixed(1)} s`);
+import type { Question, Result } from "../types";
 
-export default function Feedback({ question, result, showContext }) {
-  if (!result)
+interface FeedbackProps {
+  question?: Question;
+  result?: Result | null;
+  showContext?: boolean;
+}
+
+const reactionClass = (time: number | null) =>
+  time == null ? "" : time < 2 ? "good" : time < 4 ? "mid" : "slow";
+const formatTime = (time: number | null) =>
+  time == null ? "–" : `${time.toFixed(1)} s`;
+
+export default function Feedback({
+  question,
+  result,
+  showContext,
+}: FeedbackProps) {
+  if (!result || !question)
     return (
       <div className="fb example">
         <div className="fb-head">

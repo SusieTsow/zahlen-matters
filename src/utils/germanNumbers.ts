@@ -33,7 +33,7 @@ const TENS = [
   "neunzig",
 ];
 
-export function numberToGerman(n, final = true) {
+export function numberToGerman(n: number, final = true): string {
   if (n === 0) return "null";
   if (n < 20) return n === 1 ? (final ? "eins" : "ein") : UNITS[n];
   if (n < 100) {
@@ -70,7 +70,7 @@ export function numberToGerman(n, final = true) {
   return parts.join(" ");
 }
 
-export function yearToGerman(year) {
+export function yearToGerman(year: number): string {
   if (year >= 1100 && year < 2000) {
     const century = Math.floor(year / 100);
     const rest = year % 100;
@@ -79,8 +79,13 @@ export function yearToGerman(year) {
   return numberToGerman(year);
 }
 
-export function ordinalDate(n) {
-  const irregular = { 1: "ersten", 3: "dritten", 7: "siebten", 8: "achten" };
+export function ordinalDate(n: number): string {
+  const irregular: Record<number, string> = {
+    1: "ersten",
+    3: "dritten",
+    7: "siebten",
+    8: "achten",
+  };
   if (n < 20) return irregular[n] || `${UNITS[n]}ten`;
   return `${numberToGerman(n)}sten`;
 }

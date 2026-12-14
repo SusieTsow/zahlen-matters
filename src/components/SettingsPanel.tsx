@@ -1,3 +1,13 @@
+interface SettingsPanelProps {
+  voices: SpeechSynthesisVoice[];
+  selectedVoice: string;
+  onVoiceChange: (voiceURI: string) => void;
+  rate: number;
+  onRateChange: (rate: number) => void;
+  showContext: boolean;
+  onContextChange: (showContext: boolean) => void;
+}
+
 export default function SettingsPanel({
   voices,
   selectedVoice,
@@ -6,7 +16,7 @@ export default function SettingsPanel({
   onRateChange,
   showContext,
   onContextChange,
-}) {
+}: SettingsPanelProps) {
   return (
     <section className="panel">
       <h2>Settings · Einstellungen</h2>

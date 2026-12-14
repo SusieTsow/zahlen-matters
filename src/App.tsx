@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
 import CategorySelector from "./components/CategorySelector";
 import AudioPlayer from "./components/AudioPlayer";
 import AnswerInput from "./components/AnswerInput";
@@ -8,15 +9,17 @@ import MistakesPanel from "./components/MistakesPanel";
 import SettingsPanel from "./components/SettingsPanel";
 import { useVoices } from "./hooks/useVoices";
 import { CATEGORIES, createQuestion } from "./utils/generators";
+import type { Mistake, Question, Result, SavedState, Stats } from "./types";
 
 const STORAGE_KEY = "zahlen-hoeren-v1";
 const supportsSpeech =
   typeof window !== "undefined" &&
   "speechSynthesis" in window &&
   "SpeechSynthesisUtterance" in window;
-function readSaved() {
+function readSaved(): SavedState {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    return (JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") ||
+      {}) as SavedState;
   } catch {
     return {};
   }
@@ -32,16 +35,16 @@ export default function App() {
   const [rate, setRate] = useState(saved.rate || 1);
   const [showContext, setShowContext] = useState(saved.showContext ?? true);
   const [selectedVoice, setSelectedVoice] = useState(saved.selectedVoice || "");
-  const [stats, setStats] = useState(saved.stats || {});
-  const [mistakes, setMistakes] = useState(saved.mistakes || []);
+  const [stats, setStats] = useState<Stats>(saved.stats || {});
+  const [mistakes, setMistakes] = useState<Mistake[]>(saved.mistakes || []);
   const [streak, setStreak] = useState(0);
-  const [question, setQuestion] = useState(null);
+  const [question, setQuestion] = useState<Question | null>(null);
   const [answer, setAnswer] = useState("");
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState<Result | null>(null);
   const [speaking, setSpeaking] = useState(false);
-  const inputRef = useRef(null);
-  const speechStartRef = useRef(null);
-  const speechEndRef = useRef(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const speechStartRef = useRef<number | null>(null);
+  const speechEndRef = useRef<number | null>(null);
   const { voices, loaded: voicesLoaded } = useVoices();
   const voice = useMemo(
     () =>
@@ -53,7 +56,7 @@ export default function App() {
     [voices, selectedVoice],
   );
   const category = question
-    ? CATEGORIES.find((item) => item.id === question.categoryId)
+    ? CATEGORIES.find((item) => item.id === question.categoryId) || null
     : null;
 
   useEffect(() => {
@@ -75,7 +78,7 @@ export default function App() {
   }, [selectedCategories, rate, showContext, selectedVoice, stats, mistakes]);
 
   const speak = useCallback(
-    (item) => {
+    (item: Question) => {
       if (!supportsSpeech || !item) return;
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(
@@ -106,7 +109,9 @@ export default function App() {
 
   const nextQuestion = useCallback(() => {
     const categoryId =
-      selectedCategories[Math.floor(Math.random() * selectedCategories.length)];
+      selectedCategories[
+        Math.floor(Math.random() * selectedCategories.length)
+      ] || CATEGORIES[0].id;
     const next = createQuestion(categoryId);
     setQuestion(next);
     setAnswer("");
@@ -165,13 +170,13 @@ export default function App() {
     setResult({ ok: correct, reactionTime, answer, giveUp });
     inputRef.current?.focus();
   };
-  const handleKeyDown = (event) => {
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key !== "Enter") return;
     event.preventDefault();
     if (result) nextQuestion();
     else if (question && answer.trim()) submit(false);
   };
-  const toggleCategory = (id) =>
+  const toggleCategory = (id: string) =>
     setSelectedCategories((current) =>
       current.includes(id)
         ? current.length > 1
@@ -200,18 +205,13 @@ export default function App() {
     ? "Write the Arabic numeral as soon as you hear it; do not translate it first."
     : result
       ? "Press Enter or “Next question” to continue."
-      : `${category.en} · ${category.de}`;
+      : `${category?.en || ""} · ${category?.de || ""}`;
 
   return (
     <div className="wrap">
       <header>
         <h1>Zahlen Matters</h1>
-        <p>
-          German number listening practice: listen for times, dates, amounts,
-          and telephone numbers, then write them as digits. Each question
-          records the response time from the end of the recording until
-          submission, with a goal of under 2 seconds.
-        </p>
+        <p>German Number Listening Practice</p>
       </header>
       <div className="grid">
         <main className="panel trainer-panel">
@@ -287,7 +287,7 @@ export default function App() {
           />
         </aside>
       </div>
-      <footer>Built with React · Vite · Web Speech API</footer>
+      {/* <footer>Built with React · Vite · Web Speech API</footer> */}
     </div>
   );
 }
