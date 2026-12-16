@@ -1,0 +1,60 @@
+@use "../abstracts/breakpoints" as breakpoints;
+@use "../abstracts/mixins" as mixins;
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+@include mixins.max-width(breakpoints.$tablet) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@include mixins.max-width(breakpoints.$mobile) {
+  body {
+    padding: 18px 12px 32px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .stage {
+    gap: 12px;
+  }
+
+  .play {
+    width: 64px;
+    height: 64px;
+  }
+
+  .answer {
+    flex-direction: column;
+
+    .btn {
+      width: 100%;
+    }
+  }
+
+  .figs {
+    gap: 4px;
+  }
+
+  .fig b {
+    font-size: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

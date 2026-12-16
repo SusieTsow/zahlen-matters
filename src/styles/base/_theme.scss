@@ -1,0 +1,48 @@
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Saira:ital,wght@0,100..900;1,100..900&display=swap");
+
+:root {
+  color-scheme: light;
+  --bg: #edf0f4;
+  --surface: #fff;
+  --sunk: #f5f7fa;
+  --ink: #16202b;
+  --muted: #5a6777;
+  --line: #d3dae3;
+  --accent: #2747c4;
+  --accent-ink: #fff;
+  --accent-soft: #e2e7fa;
+  --good: #1d7448;
+  --good-soft: #e0f2e8;
+  --bad: #b3261e;
+  --bad-soft: #fbe6e4;
+  --mid: #8a5a00;
+  --mid-soft: #fbf0d9;
+  --display: "Chakra Petch", "Nunito", system-ui, sans-serif;
+  --body: "Nunito", system-ui, sans-serif;
+  --mono: "Chakra Petch", "Nunito", ui-monospace, monospace;
+  --serif: "Chakra Petch", "Playfair Display", Georgia, serif;
+  font-family: var(--body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e1319;
+    --surface: #161d26;
+    --sunk: #111820;
+    --ink: #e5eaf0;
+    --muted: #94a1b0;
+    --line: #2a3542;
+    --accent: #8fa6ff;
+    --accent-ink: #0e1319;
+    --accent-soft: #1e2848;
+    --good: #5fcb92;
+    --good-soft: #132d20;
+    --bad: #ff8b80;
+    --bad-soft: #3a1b18;
+    --mid: #e8b65a;
+    --mid-soft: #33280f;
+  }
+}
