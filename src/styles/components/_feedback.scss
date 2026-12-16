@@ -1,0 +1,121 @@
+.fb {
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--line);
+
+  &.ok {
+    background: var(--good-soft);
+    border-color: transparent;
+  }
+
+  &.no {
+    background: var(--bad-soft);
+    border-color: transparent;
+  }
+
+  &.example {
+    background: var(--sunk);
+    border-style: dashed;
+  }
+
+}
+
+.fb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  padding: 3px 10px;
+
+  &.ok {
+    background: var(--good);
+    color: var(--surface);
+  }
+
+  &.no {
+    background: var(--bad);
+    color: var(--surface);
+  }
+
+  &.ex {
+    background: var(--line);
+    color: var(--ink);
+  }
+}
+
+.rt {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+
+  &.good {
+    color: var(--good);
+  }
+
+  &.mid {
+    color: var(--mid);
+  }
+
+  &.slow {
+    color: var(--bad);
+  }
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 16px;
+  margin: 0;
+  align-items: baseline;
+}
+
+dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+dd.num {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+dd.de {
+  font-size: 1rem;
+}
+
+mark {
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+  border-bottom: 2px solid var(--accent);
+}
+
+.tip {
+  font-size: 0.9rem;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.fb.ok .tip,
+.fb.no .tip {
+  border-top-color: color-mix(in srgb, var(--ink) 15%, transparent);
+}

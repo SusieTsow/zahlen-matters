@@ -1,0 +1,31 @@
+.miss {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+
+    &:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  b {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  span {
+    color: var(--muted);
+  }
+}

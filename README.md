@@ -34,9 +34,9 @@ Listen to a generated German number in a realistic sentence, type the correspond
 - React 18
 - TypeScript 7
 - Vite 5
+- SCSS with `sass-embedded`
 - Web Speech API
 - localStorage
-- CSS
 - GitHub Pages with GitHub Actions
 
 ## Requirements
@@ -79,7 +79,12 @@ src/
   App.tsx                 # Application state and practice flow
   main.tsx                # React entry point
   types.ts                # Shared TypeScript types
-  index.css               # Global styles and font configuration
+  styles/
+    main.scss             # SCSS entry point
+    abstracts/            # Breakpoints and mixins
+    base/                 # Reset, typography, and theme
+    layout/               # Page layout and responsive rules
+    components/           # Component styles
   components/             # Practice UI components
   hooks/useVoices.ts      # German speech voice discovery
   utils/generators.ts     # Random question generation
