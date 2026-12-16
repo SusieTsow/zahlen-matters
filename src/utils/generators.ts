@@ -12,6 +12,17 @@ import {
   parseTime,
   parseDecimal,
 } from "./helpers";
+import {
+  bigNumberTemplates,
+  dateDativeTemplates,
+  dateNominativeTemplates,
+  moneyTemplates,
+  percentageTemplates,
+  phoneTemplates,
+  time24Templates,
+  timeCasualTemplates,
+  yearTemplates,
+} from "./sentenceTemplates";
 import type { Category, GeneratedQuestion, Question } from "../types";
 
 const MONTHS = [
@@ -42,12 +53,7 @@ function genTime24(): GeneratedQuestion {
         : "For formal times (broadcasts, appointments, schedules), use the 24-hour system: hour, then “Uhr,” then minutes.";
   return {
     words,
-    templates: [
-      "Der Zug nach Bern fährt um {x} ab.",
-      "Die Sitzung beginnt um {x}.",
-      "Ihr Termin ist morgen um {x}.",
-      "Die Apotheke schliesst heute um {x}.",
-    ],
+    templates: time24Templates,
     solution: `${h}:${pad2(m)}`,
     check: (s) => {
       const t = parseTime(s);
@@ -89,12 +95,7 @@ function genTimeCasual(): GeneratedQuestion {
   const alternative = h === 12 ? 0 : h + 12;
   return {
     words,
-    templates: [
-      "Treffen wir uns um {x}?",
-      "Ich bin so gegen {x} zu Hause.",
-      "Der Film fängt um {x} an.",
-      "Kommst du um {x} vorbei?",
-    ],
+    templates: timeCasualTemplates,
     solution: `${h}:${pad2(m)} or ${alternative}:${pad2(m)}`,
     check: (s) => {
       const t = parseTime(s);
@@ -132,17 +133,7 @@ function genDate(): GeneratedQuestion {
       "Dates use ordinal numbers: days 1–19 usually add “-ten,” while 20 and above add “-sten.”";
   return {
     words,
-    templates: nominative
-      ? [
-          "Heute ist {x}.",
-          "Der Liefertermin ist {x}.",
-          "Mein Geburtstag ist {x}.",
-        ]
-      : [
-          "Die Prüfung findet {x} statt.",
-          "Der Vertrag beginnt {x}.",
-          "Wir fliegen {x} nach Wien.",
-        ],
+    templates: nominative ? dateNominativeTemplates : dateDativeTemplates,
     solution: `${day}.${month}.${withYear ? year : ""}`,
     check: (s) => {
       const n = extractNumbers(s);
@@ -163,12 +154,7 @@ function genYear(): GeneratedQuestion {
       r < 0.5 ? rnd(1900, 1999) : r < 0.8 ? rnd(2000, 2035) : rnd(1100, 1899);
   return {
     words: yearToGerman(year),
-    templates: [
-      "{x} wurde die Firma gegründet.",
-      "Die Brücke wurde im Jahr {x} eröffnet.",
-      "Das Haus stammt aus dem Jahr {x}.",
-      "Meine Grossmutter ist {x} geboren.",
-    ],
+    templates: yearTemplates,
     solution: String(year),
     check: (s) => extractNumbers(s)[0] === year,
     tip:
@@ -220,12 +206,7 @@ function genMoney(): GeneratedQuestion {
   const total = francs * 100 + cents;
   return {
     words,
-    templates: [
-      "Das macht {x}, bitte.",
-      "Die Rechnung beträgt {x}.",
-      "Das Ticket kostet {x}.",
-      "Sie bekommen {x} zurück.",
-    ],
+    templates: moneyTemplates,
     solution: `${euro ? "€" : "CHF"} ${swissFormat(francs)}.${pad2(cents)}`,
     check: (s) => {
       const value = parseDecimal(s);
@@ -259,11 +240,7 @@ function genPhone(): GeneratedQuestion {
   const target = groups.join("");
   return {
     words,
-    templates: [
-      "Sie erreichen mich unter {x}.",
-      "Meine Nummer ist {x}.",
-      "Rufen Sie bitte {x} an.",
-    ],
+    templates: phoneTemplates,
     solution: groups.join(" "),
     check: (s) => {
       let value = s.replace(/\D/g, "");
@@ -284,12 +261,7 @@ function genBig(): GeneratedQuestion {
     if (Math.random() < 0.35) value = Math.round(value / 1000) * 1000 || value;
     return {
       words: num(value),
-      templates: [
-        "Die Stadt hat {x} Einwohner.",
-        "Letztes Jahr wurden {x} Tickets verkauft.",
-        "Das Projekt kostet {x} Franken.",
-        "Der Verein hat {x} Mitglieder.",
-      ],
+      templates: bigNumberTemplates,
       solution: swissFormat(value),
       check: (s) => {
         const digits = s.replace(/\D/g, "");
@@ -306,11 +278,7 @@ function genBig(): GeneratedQuestion {
     value = Number(`${integer}.${decimals}`);
   return {
     words,
-    templates: [
-      "Die Arbeitslosenquote liegt bei {x}.",
-      "Der Umsatz ist um {x} gestiegen.",
-      "Die Zustimmung beträgt {x}.",
-    ],
+    templates: percentageTemplates,
     solution: `${integer},${decimals} %`,
     check: (s) => {
       const parsed = parseDecimal(s);
