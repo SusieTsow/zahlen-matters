@@ -8,6 +8,20 @@
       name="description"
       content="A simple listening exercise to help you understand German numbers in everyday sentences."
     />
+    <script>
+      let savedTheme;
+      try {
+        savedTheme = localStorage.getItem("zahlen-theme-v1");
+      } catch {
+        savedTheme = null;
+      }
+      if (savedTheme !== "light" && savedTheme !== "dark") {
+        savedTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+      document.documentElement.dataset.theme = savedTheme;
+    </script>
     <title>Zahlen Matters</title>
   </head>
   <body>

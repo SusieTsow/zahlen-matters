@@ -12,10 +12,28 @@ import { CATEGORIES, createQuestion } from "./utils/generators";
 import type { Mistake, Question, Result, SavedState, Stats } from "./types";
 
 const STORAGE_KEY = "zahlen-hoeren-v1";
+const THEME_STORAGE_KEY = "zahlen-theme-v1";
+type Theme = "light" | "dark";
+
 const supportsSpeech =
   typeof window !== "undefined" &&
   "speechSynthesis" in window &&
   "SpeechSynthesisUtterance" in window;
+
+function readThemePreference(): { theme: Theme; hasChosen: boolean } {
+  try {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (savedTheme === "light" || savedTheme === "dark")
+      return { theme: savedTheme, hasChosen: true };
+  } catch {
+    // Storage can be unavailable in private browsing modes.
+  }
+  return {
+    theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+    hasChosen: false,
+  };
+}
+
 function readSaved(): SavedState {
   try {
     return (JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") ||
@@ -27,6 +45,7 @@ function readSaved(): SavedState {
 
 export default function App() {
   const saved = useMemo(readSaved, []);
+  const [themePreference, setThemePreference] = useState(readThemePreference);
   const [selectedCategories, setSelectedCategories] = useState(() =>
     Array.isArray(saved.selectedCategories) && saved.selectedCategories.length
       ? saved.selectedCategories
@@ -60,6 +79,19 @@ export default function App() {
     : null;
 
   useEffect(() => {
+    if (themePreference.hasChosen) return;
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const updateTheme = () => {
+      const theme = mediaQuery.matches ? "dark" : "light";
+      document.documentElement.dataset.theme = theme;
+      setThemePreference({ theme, hasChosen: false });
+    };
+    updateTheme();
+    mediaQuery.addEventListener("change", updateTheme);
+    return () => mediaQuery.removeEventListener("change", updateTheme);
+  }, [themePreference.hasChosen]);
+
+  useEffect(() => {
     try {
       localStorage.setItem(
         STORAGE_KEY,
@@ -76,6 +108,17 @@ export default function App() {
       /* Storage can be unavailable in private browsing modes. */
     }
   }, [selectedCategories, rate, showContext, selectedVoice, stats, mistakes]);
+
+  const toggleTheme = () => {
+    const theme = themePreference.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    setThemePreference({ theme, hasChosen: true });
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Storage can be unavailable in private browsing modes.
+    }
+  };
 
   const speak = useCallback(
     (item: Question) => {
@@ -210,8 +253,21 @@ export default function App() {
   return (
     <div className="wrap">
       <header>
-        <h1>Zahlen Matters</h1>
-        <p>German Number Listening Practice</p>
+        <div className="header-copy">
+          <h1>Zahlen Matters</h1>
+          <p>German Number Listening Practice</p>
+        </div>
+        <button
+          className="theme-switch"
+          type="button"
+          role="switch"
+          aria-checked={themePreference.theme === "dark"}
+          aria-label="Dark mode"
+          onClick={toggleTheme}
+        >
+          <span>Dark mode</span>
+          <span className="theme-switch__track" aria-hidden="true" />
+        </button>
       </header>
       <div className="grid">
         <main className="panel trainer-panel">
