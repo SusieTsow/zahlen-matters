@@ -2,21 +2,21 @@
 
 :root {
   color-scheme: light;
-  --bg: #edf0f4;
-  --surface: #fff;
-  --sunk: #f5f7fa;
-  --ink: #16202b;
-  --muted: #5a6777;
-  --line: #d3dae3;
-  --accent: #2747c4;
-  --accent-ink: #fff;
-  --accent-soft: #e2e7fa;
-  --good: #1d7448;
-  --good-soft: #e0f2e8;
-  --bad: #b3261e;
-  --bad-soft: #fbe6e4;
-  --mid: #8a5a00;
-  --mid-soft: #fbf0d9;
+  --bg: #f6ecdc;
+  --surface: #fffaf1;
+  --sunk: #efe3cf;
+  --ink: #2a2630;
+  --muted: #675e6b;
+  --line: #dccfb9;
+  --accent: #2a2630;
+  --accent-ink: #f6ecdc;
+  --accent-soft: #e6d8bf;
+  --good: #2e6a34;
+  --good-soft: #e0ebcf;
+  --bad: #a83a40;
+  --bad-soft: #f6dcd2;
+  --mid: #8a5600;
+  --mid-soft: #fbe6bd;
   --display: "Chakra Petch", "Nunito", system-ui, sans-serif;
   --body: "Nunito", system-ui, sans-serif;
   --mono: "Chakra Petch", "Nunito", ui-monospace, monospace;
@@ -28,21 +28,21 @@
 
 @mixin dark-theme {
   color-scheme: dark;
-  --bg: #0e1319;
-  --surface: #161d26;
-  --sunk: #111820;
-  --ink: #e5eaf0;
-  --muted: #94a1b0;
-  --line: #2a3542;
-  --accent: #8fa6ff;
-  --accent-ink: #0e1319;
-  --accent-soft: #1e2848;
-  --good: #5fcb92;
-  --good-soft: #132d20;
-  --bad: #ff8b80;
-  --bad-soft: #3a1b18;
-  --mid: #e8b65a;
-  --mid-soft: #33280f;
+  --bg: #1f1d22;
+  --surface: #2a272f;
+  --sunk: #252229;
+  --ink: #f6ecdc;
+  --muted: #b5abb9;
+  --line: #3f3a46;
+  --accent: #ff8a5f;
+  --accent-ink: #1f1d22;
+  --accent-soft: #4b2a25;
+  --good: #a3d78b;
+  --good-soft: #28351f;
+  --bad: #dd8b86;
+  --bad-soft: #3b2527;
+  --mid: #f6c453;
+  --mid-soft: #40321a;
 }
 
 :root[data-theme="dark"] {
