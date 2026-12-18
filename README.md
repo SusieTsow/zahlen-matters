@@ -26,7 +26,7 @@ Listen to a generated German number in a realistic sentence, type the correspond
 - Per-category accuracy and average reaction time
 - Recent mistake review, limited to the eight most recent entries
 - Practice settings and progress saved in `localStorage`
-- Responsive interface with light and dark system-theme support
+- Accessible light/dark mode switch, with system-theme following until a choice is saved
 - TypeScript types shared across components and generated questions
 
 ## Tech Stack
@@ -34,7 +34,7 @@ Listen to a generated German number in a realistic sentence, type the correspond
 - React 18
 - TypeScript 7
 - Vite 5
-- SCSS with `sass-embedded`
+- SCSS partials in `src/styles/`, compiled with `sass-embedded`
 - Web Speech API
 - localStorage
 - GitHub Pages with GitHub Actions
@@ -90,6 +90,7 @@ src/
   utils/generators.ts     # Random question generation
   utils/germanNumbers.ts  # German number and ordinal conversion
   utils/helpers.ts        # Parsing and formatting helpers
+  utils/sentenceTemplates.ts # Sentences used for generated questions
 ```
 
 ## Practice and Persistence
@@ -108,12 +109,7 @@ Use **Clear** in the Progress panel to remove saved statistics and mistakes.
 
 ## Fonts
 
-The interface loads the following Google Fonts:
-
-- Nunito
-- Saira
-- Chakra Petch
-- Playfair Display
+The interface uses Radley and Nunito, self-hosted via Fontsource. The app does not send font requests to Google.
 
 ## Deployment
 
