@@ -2,6 +2,7 @@ import {
   numberToGerman as num,
   yearToGerman,
   ordinalDate,
+  type YearEra,
 } from "./germanNumbers";
 import {
   randomInt as rnd,
@@ -11,6 +12,7 @@ import {
   extractNumbers,
   parseTime,
   parseDecimal,
+  parseYear,
 } from "./helpers";
 import {
   bigNumberTemplates,
@@ -39,6 +41,7 @@ const MONTHS = [
   "November",
   "Dezember",
 ];
+const DAYS_IN_MONTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 
 function genTime24(): GeneratedQuestion {
@@ -105,21 +108,43 @@ function genTimeCasual(): GeneratedQuestion {
   };
 }
 function genDate(): GeneratedQuestion {
-  const month = rnd(1, 12),
-    days = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
-    day = rnd(1, days[month - 1]);
-  const withYear = Math.random() < 0.55,
-    year = Math.random() < 0.5 ? rnd(1950, 1999) : rnd(2000, 2035);
-  const nominative = Math.random() < 0.3,
-    numericMonth = Math.random() < 0.35;
-  const ordinal = nominative ? ordinalDate(day).slice(0, -1) : ordinalDate(day);
-  const monthWord = numericMonth
-    ? cap(nominative ? ordinalDate(month).slice(0, -1) : ordinalDate(month))
-    : MONTHS[month - 1];
-  const words = `${nominative ? "der " : "am "}${ordinal} ${monthWord}${withYear ? " " + yearToGerman(year) : ""}`;
-  let tip;
-  if (numericMonth)
-    tip = `The month can also be written as an ordinal: “${nominative ? "der" : "am"} ${ordinal} ${monthWord}” = ${day}.${month}.`;
+  const month = rnd(1, 12);
+  const day = rnd(1, DAYS_IN_MONTH[month - 1]);
+  const withYear = Math.random() < 0.55;
+  const eraRoll = Math.random();
+  const era: YearEra = !withYear
+    ? "none"
+    : eraRoll < 0.12
+      ? "bc"
+      : eraRoll < 0.24
+        ? "ad"
+        : "none";
+  const year =
+    era === "bc"
+      ? -rnd(1, 500)
+      : era === "ad"
+        ? rnd(1, 2026)
+        : Math.random() < 0.5
+          ? rnd(1950, 1999)
+          : rnd(2000, 2035);
+
+  const nominative = Math.random() < 0.3;
+  const numericMonth = Math.random() < 0.35;
+  const ordinal = (n: number) => {
+    const word = ordinalDate(n);
+    return nominative ? word.slice(0, -1) : word;
+  };
+  const dayWord = ordinal(day);
+  const monthWord = numericMonth ? cap(ordinal(month)) : MONTHS[month - 1];
+  const words = `${nominative ? "der " : "am "}${dayWord} ${monthWord}${withYear ? ` ${yearToGerman(year, era)}` : ""}`;
+
+  let tip: string;
+  if (era === "bc")
+    tip = `“vor Christus” (v. Chr.) marks years before year 1: “${yearToGerman(year, era)}” means ${-year} BC. Write ${day}.${month}.${-year} v. Chr. or ${day}.${month}.-${-year}.`;
+  else if (era === "ad")
+    tip = `“nach Christus” (n. Chr.) marks AD years; you can leave it out and write just ${year}.`;
+  else if (numericMonth)
+    tip = `The month can also be written as an ordinal: “${nominative ? "der" : "am"} ${dayWord} ${monthWord}” = ${day}.${month}.`;
   else if ([1, 3, 7, 8].includes(day))
     tip =
       "“Ersten, dritten, siebten, achten” are irregular ordinal forms and need special attention.";
@@ -131,36 +156,54 @@ function genDate(): GeneratedQuestion {
   else
     tip =
       "Dates use ordinal numbers: days 1–19 usually add “-ten,” while 20 and above add “-sten.”";
+
   return {
     words,
     templates: nominative ? dateNominativeTemplates : dateDativeTemplates,
-    solution: `${day}.${month}.${withYear ? year : ""}`,
+    solution: `${day}.${month}.${withYear ? (year < 0 ? `${-year} v. Chr.` : year) : ""}`,
     check: (s) => {
       const n = extractNumbers(s);
+      const spokenYear = parseYear(s, 2);
+      const shortYear = year < 0 ? -(-year % 100) : year % 100;
       return (
         n[0] === day &&
         n[1] === month &&
-        (!withYear || n[2] === year || n[2] === year % 100)
+        (!withYear || spokenYear === year || spokenYear === shortYear)
       );
     },
     tip,
   };
 }
 
-// TODO: add BC/AD support (negative years = "vor Christus", optional "nach Christus" for AD)
 function genYear(): GeneratedQuestion {
-  const r = Math.random(),
-    year =
-      r < 0.5 ? rnd(1900, 1999) : r < 0.8 ? rnd(2000, 2035) : rnd(1100, 1899);
+  const r = Math.random();
+  const year =
+    r < 1.0
+      ? -rnd(1, 500)
+      : r < 0.5
+        ? rnd(1900, 1999)
+        : r < 0.8
+          ? rnd(2000, 2035)
+          : rnd(1100, 1899);
+  const era: YearEra = year < 0 ? "bc" : Math.random() < 0.15 ? "ad" : "none";
+  const words = yearToGerman(year, era);
+  let tip: string;
+  if (era === "bc")
+    tip = `“${words}” means ${-year} BC: “vor Christus” (v. Chr.) marks years before year 1. Write ${-year} v. Chr. or -${-year}.`;
+  else if (era === "ad")
+    tip = `“nach Christus” (n. Chr.) is an optional way to mark AD years; write just ${year}.`;
+  else if (year < 2000)
+    tip =
+      "For 1100–1999, use the hundreds form, for example “neunzehnhundert…”. Do not add “in” before the year.";
+  else
+    tip =
+      "From 2000 onward, read the number normally, for example “zweitausend…”. Do not add “in” before the year.";
   return {
-    words: yearToGerman(year),
+    words,
     templates: yearTemplates,
-    solution: String(year),
-    check: (s) => extractNumbers(s)[0] === year,
-    tip:
-      year < 2000
-        ? "For 1100–1999, use the hundreds form, for example “neunzehnhundert…”. Do not add “in” before the year."
-        : "From 2000 onward, read the number normally, for example “zweitausend…”. Do not add “in” before the year.",
+    solution: year < 0 ? `${-year} v. Chr.` : String(year),
+    check: (s) => parseYear(s) === year,
+    tip,
   };
 }
 function genMoney(): GeneratedQuestion {
@@ -307,14 +350,14 @@ export const CATEGORIES: Category[] = [
     id: "date",
     en: "Date",
     de: "Datum",
-    format: "3.5.2026 (write 3.5. if no year is spoken)",
+    format: "3.5.2026 / 3.5.44 v. Chr. (write 3.5. if no year is spoken)",
     generate: genDate,
   },
   {
     id: "year",
     en: "Year",
     de: "Jahreszahl",
-    format: "1999",
+    format: "1999 or 44 v. Chr. (-44 also accepted)",
     generate: genYear,
   },
   {

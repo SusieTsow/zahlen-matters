@@ -70,13 +70,17 @@ export function numberToGerman(n: number, final = true): string {
   return parts.join(" ");
 }
 
-export function yearToGerman(year: number): string {
-  if (year >= 1100 && year < 2000) {
-    const century = Math.floor(year / 100);
-    const rest = year % 100;
-    return `${numberToGerman(century)}hundert${rest ? numberToGerman(rest) : ""}`;
-  }
-  return numberToGerman(year);
+export type YearEra = "none" | "bc" | "ad";
+
+export function yearToGerman(year: number, era: YearEra = "none"): string {
+  const value = Math.abs(year);
+  const digits =
+    value >= 1100 && value < 2000
+      ? `${numberToGerman(Math.floor(value / 100))}hundert${value % 100 ? numberToGerman(value % 100) : ""}`
+      : numberToGerman(value);
+  if (era === "bc") return `${digits} vor Christus`;
+  if (era === "ad") return `${digits} nach Christus`;
+  return digits;
 }
 
 export function ordinalDate(n: number): string {
