@@ -178,7 +178,7 @@ function genDate(): GeneratedQuestion {
 function genYear(): GeneratedQuestion {
   const r = Math.random();
   const year =
-    r < 1.0
+    r < 0.2
       ? -rnd(1, 500)
       : r < 0.5
         ? rnd(1900, 1999)
