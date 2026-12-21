@@ -46,11 +46,21 @@ function readSaved(): SavedState {
 export default function App() {
   const saved = useMemo(readSaved, []);
   const [themePreference, setThemePreference] = useState(readThemePreference);
-  const [selectedCategories, setSelectedCategories] = useState(() =>
-    Array.isArray(saved.selectedCategories) && saved.selectedCategories.length
-      ? saved.selectedCategories
-      : CATEGORIES.map((item) => item.id),
-  );
+  const [selectedCategories, setSelectedCategories] = useState(() => {
+    if (
+      Array.isArray(saved.selectedCategories) &&
+      saved.selectedCategories.length
+    ) {
+      if (
+        saved.categoryMigration !== 1 &&
+        !saved.selectedCategories.includes("decade")
+      ) {
+        return [...saved.selectedCategories, "decade"];
+      }
+      return saved.selectedCategories;
+    }
+    return CATEGORIES.map((item) => item.id);
+  });
   const [rate, setRate] = useState(saved.rate || 1);
   const [showContext, setShowContext] = useState(saved.showContext ?? true);
   const [selectedVoice, setSelectedVoice] = useState(saved.selectedVoice || "");
@@ -97,6 +107,7 @@ export default function App() {
         STORAGE_KEY,
         JSON.stringify({
           selectedCategories,
+          categoryMigration: 1,
           rate,
           showContext,
           selectedVoice,

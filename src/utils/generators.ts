@@ -22,6 +22,8 @@ import {
   time24Templates,
   timeCasualTemplates,
   yearTemplates,
+  decadeDativeTemplates,
+  decadeGenitiveTemplates,
 } from "./sentenceTemplates";
 import type { Category, GeneratedQuestion, Question } from "../types";
 
@@ -163,6 +165,27 @@ function genYear(): GeneratedQuestion {
         : "From 2000 onward, read the number normally, for example “zweitausend…”. Do not add “in” before the year.",
   };
 }
+
+function genDecade(): GeneratedQuestion {
+  const starts = Array.from({ length: 21 }, (_, index) => 1810 + index * 10).filter(
+    (start) => start !== 1900 && start !== 2000,
+  );
+  const decadeStart = pick(starts);
+  const stem = yearToGerman(decadeStart);
+  const dative = Math.random() < 0.5;
+  return {
+    words: dative ? `den ${stem}er Jahren` : `der ${stem}er Jahre`,
+    templates: dative ? decadeDativeTemplates : decadeGenitiveTemplates,
+    solution: `${decadeStart}er`,
+    check: (answer) => {
+      const normalized = answer.trim();
+      const match = /^(\d{4})(er)?$/.exec(normalized);
+      return !!match && match[1] === String(decadeStart);
+    },
+    tip: `The decade is written as the ${stem}er form: use “Jahren” for the dative plural (“den … Jahren”) and “Jahre” for the genitive (“der … Jahre”). A decade is a time span, unlike a single year.`,
+  };
+}
+
 function genMoney(): GeneratedQuestion {
   const tier = pick(["small", "mid", "mid", "large", "huge"]),
     euro = Math.random() < 0.2,
@@ -316,6 +339,13 @@ export const CATEGORIES: Category[] = [
     de: "Jahreszahl",
     format: "1999",
     generate: genYear,
+  },
+  {
+    id: "decade",
+    en: "Decade",
+    de: "Jahrzehnt",
+    format: "1960 or 1960er",
+    generate: genDecade,
   },
   {
     id: "money",
