@@ -73,6 +73,36 @@ export const yearTemplates: SentenceTemplate[] = [
   "Nachdem er {x} sein Studium abgeschlossen hatte, zog er nach Basel.",
 ];
 
+export const decadeDativeTemplates: SentenceTemplate[] = [
+  "In {x} wurde in unserer Gegend viel gebaut.",
+  "Seit {x} gibt es in unserem Dorf einen Wochenmarkt.",
+  "Aus {x} stammt das älteste Haus in unserer Strasse.",
+  "Mit {x} begann für die Region eine neue Zeit.",
+  "Vor {x} lebten in dieser Gegend viel weniger Menschen.",
+  "Nach {x} stiegen die Preise für Brot und Milch deutlich.",
+  "Ab {x} kamen immer mehr Besucher in die Stadt.",
+  "Bis zu {x} stand an dieser Stelle noch eine alte Mühle.",
+  "Von {x} an wurde die Strasse regelmässig ausgebessert.",
+  "In {x} war der Winter oft sehr lang und kalt.",
+  "Obwohl das Geld knapp war, wurde in {x} die Schule im Dorf erweitert.",
+  "Als in {x} der Fluss über die Ufer trat, mussten viele Familien ihre Häuser verlassen.",
+];
+
+export const decadeGenitiveTemplates: SentenceTemplate[] = [
+  "Anfang {x} war die Ernte in der Region besonders schlecht.",
+  "Mitte {x} trafen sich Vertreter aus allen Dörfern der Umgebung.",
+  "Ende {x} wurde in unserer Gemeinde ein neuer Gemeinderat gewählt.",
+  "Im Verlauf {x} wuchs die Stadt immer weiter.",
+  "Während {x} kamen viele Menschen auf der Suche nach Arbeit in die Stadt.",
+  "Gegen Ende {x} wurde über den Bau eines neuen Schulhauses beraten.",
+  "Zu Beginn {x} wurde die alte Brücke über den Fluss erneuert.",
+  "Innerhalb {x} verdoppelte sich die Zahl der Einwohner.",
+  "Obwohl das Wetter schlecht blieb, konnte Ende {x} die Ernte noch rechtzeitig eingebracht werden.",
+  "Nachdem die Gemeinde lange darüber beraten hatte, wurde Mitte {x} eine neue Strasse gebaut.",
+  "Anfang {x} zogen viele junge Leute vom Land in die Stadt.",
+  "Im Verlauf {x} wurden mehrere Wege im Tal ausgebaut.",
+];
+
 export const moneyTemplates: SentenceTemplate[] = [
   "Das macht {x}, bitte.",
   "Die Rechnung beträgt {x}.",

@@ -48,6 +48,7 @@ export interface Mistake {
 
 export interface SavedState {
   selectedCategories?: string[];
+  categoryMigration?: number;
   rate?: number;
   showContext?: boolean;
   selectedVoice?: string;
