@@ -10,11 +10,12 @@ Listen to a generated German number in a realistic sentence, type the correspond
 
 ## Features
 
-- Random practice questions across seven categories:
+- Random practice questions across eight categories:
   - 24-hour times
   - conversational times
   - dates
   - years
+  - decades
   - Swiss francs or euros
   - Swiss telephone numbers
   - large numbers and percentages
